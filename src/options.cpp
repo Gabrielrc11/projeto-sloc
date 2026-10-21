@@ -34,6 +34,9 @@ void validate (int argc, char* argv[], RunningOpt& run_options) {
       std::exit(EXIT_SUCCESS);
     } else if (std::strcmp(argv[i], "-r") == 0) {
       run_options.recursively = true;
+    } else {
+      usage("Error: Unknown option '" + std::string(argv[i]) + "'.");
+      std::exit(EXIT_FAILURE);
     }
   }
 }
