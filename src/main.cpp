@@ -6,12 +6,13 @@
  * @date	September, 9th 2026.
  * @remark On 2022-09-9 changed ...
  */
+#include "options.hpp" 
+
 #include <cstdint>
 #include <cstdlib>
 #include <dirent.h>
 #include <string>
 #include <utility>
-#include <vector>
 
 //== Enumerations
 
@@ -50,12 +51,6 @@ public:
         n_lines{ ni } {
     /* empty*/
   }
-};
-
-/// The running options provided via CLI.
-struct RunningOpt {
-  std::vector<std::string> input_list;  //!< This might be a list of filenames or a directories.
-  // TODO: add other running options here.
 };
 
 //== Aux functions
