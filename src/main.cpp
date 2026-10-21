@@ -65,6 +65,9 @@ inline std::string ltrim(const std::string& s, const char* t = " \t\n\r\f\v") {
 //== Main entry
 
 int main(int argc, char* argv[]) {
-  // TODO
+  RunningOpt run_options;
+
+  validate(argc, argv, run_options);
+
   return EXIT_SUCCESS;
 }

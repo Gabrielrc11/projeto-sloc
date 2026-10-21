@@ -10,4 +10,6 @@ struct RunningOpt {
   bool recursively = false;
 };
 
+void validate(int argc, char* argv[], RunningOpt& run_options);
+
 #endif
