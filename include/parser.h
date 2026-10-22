@@ -1,6 +1,6 @@
 /*!
  * @file parser.h
- * @brief Definition of Parser Class
+ * @brief Definition of Parser Class.
  */
 
 #ifndef PARSER_H
