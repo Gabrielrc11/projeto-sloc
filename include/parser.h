@@ -19,4 +19,23 @@ public:
     DOXYGEN_COMMENT,  //< Doxygen comment.
     UNDEFINED         //< Undefined state.
   };
+
+  /*!
+   * @brief Tokens for characters which could trigger a state change.
+   *
+   * Tokens are sorted in ASCII table ordering.
+   */
+  enum token_e : uint8_t {
+    END_OF_FILE = 0,    //< EOF.
+    LINE_FEED,          //< New line \n.
+    EXCLAMATION,        //< Exclamation mark !.
+    QUOTATION,          //< Quotation mark ".
+    LEFT_PARENTHESIS,   //< Left parenthesis (.
+    RIGHT_PARENTHESIS,  //< Right parenthesis ).
+    ASTERISK,           //< Asterisk *.
+    SLASH,              //< Slash /.
+    LESS_THAN,          //< Less than mark <.
+    UPPER_R,            //< Uppercase R.
+    BACKSLASH           //< Backslash \.
+  };
 };
