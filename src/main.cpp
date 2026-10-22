@@ -8,24 +8,10 @@
  */
 #include "options.hpp" 
 
-#include <cstdint>
 #include <cstdlib>
 #include <dirent.h>
 #include <string>
 #include <utility>
-
-//== Enumerations
-
-/// This enumeration lists all the supported languages.
-enum lang_type_e : std::uint8_t {
-  C = 0,  //!< C language
-  CPP,    //!< C++ language
-  H,      //!< C/C++ header
-  HPP,    //!< C++ header
-  UNDEF,  //!< Undefined type.
-};
-
-//== Class/Struct declaration
 
 /// Integer type for counting lines.
 using count_t = unsigned long;
