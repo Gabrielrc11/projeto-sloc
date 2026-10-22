@@ -3,8 +3,14 @@
  * @brief Definition of Parser Class
  */
 
+#ifndef PARSER_H
+#define PARSER_H
+
 #include <cstdint>
 
+/*!
+ * @brief File parser.
+ */
 class Parser {
 public:
   /*!
@@ -39,3 +45,5 @@ public:
     BACKSLASH           //< Backslash \.
   };
 };
+
+#endif
