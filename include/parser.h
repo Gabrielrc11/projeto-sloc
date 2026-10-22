@@ -1,6 +1,6 @@
 /*!
  * @file parser.h
- * @brief Implementation of Parser Class
+ * @brief Definition of Parser Class
  */
 
 #include <cstdint>
