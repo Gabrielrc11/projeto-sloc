@@ -7,6 +7,7 @@
 #define PARSER_H
 
 #include <cstdint>
+#include "fileinfo.h"
 
 /*!
  * @brief File parser.
@@ -44,6 +45,9 @@ public:
     UPPER_R,            //< Uppercase R.
     BACKSLASH           //< Backslash \.
   };
+
+private:
+  FileInfo m_fileinfo;  //< Underlying mutating FileInfo.
 };
 
 #endif
