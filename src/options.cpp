@@ -2,10 +2,21 @@
 
 #include <iostream>
 #include <cstring>
+#include <filesystem>
+
+namespace fs = std::filesystem;
+
+enum file_type {
+  C = 0,
+  CPP,
+  H,
+  HPP,
+  UNDEF,
+};
 
 void usage (std::string_view msg = "") {
   if (!msg.empty()) {
-    std::cerr << "Error: " << msg << "\n\n";
+    std::cerr << msg << "\n\n";
   }
 
   std::cout << "-- Welcome to sloc, version 1.0, (c) DIMAp/UFRN --\n\n"
@@ -27,6 +38,15 @@ void usage (std::string_view msg = "") {
             << "                    Default is to show files in ordem of appearance.\n\n";
 }
 
+int get_file_type (const fs::path& p) {
+  std::string extension = p.extension();
+  if (extension == ".cpp") return CPP;
+  if (extension == ".hpp") return HPP;
+  if (extension == ".c") return C;
+  if (extension == ".h") return H;
+  return UNDEF;
+}
+
 void validate (int argc, char* argv[], RunningOpt& run_options) {
   for (int i = 1; i < argc; ++i) {
     if (std::strcmp(argv[i], "-h") == 0 || std::strcmp(argv[i], "--help") == 0) {
@@ -34,6 +54,21 @@ void validate (int argc, char* argv[], RunningOpt& run_options) {
       std::exit(EXIT_SUCCESS);
     } else if (std::strcmp(argv[i], "-r") == 0) {
       run_options.recursively = true;
+    } else if (!fs::exists(argv[i])) {
+      usage("Error: File is not exists");
+      std::exit(EXIT_FAILURE);
+    } else if (fs::is_directory(argv[i])) {
+      // TODO search_files and insert_file
+    } else if (fs::is_regular_file(argv[i])) {
+      if (get_file_type(argv[i]) == UNDEF) {
+        usage("Error: File type is not allowed");
+        std::exit(EXIT_FAILURE);
+      }
+
+      run_options.input_list.push_back(argv[i]);
+    } else {
+      usage("Error: Unknown option '" + std::string(argv[i]) + "'.");
+      std::exit(EXIT_FAILURE);
     }
   }
 }

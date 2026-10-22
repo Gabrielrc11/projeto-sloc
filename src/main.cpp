@@ -8,24 +8,10 @@
  */
 #include "options.hpp" 
 
-#include <cstdint>
 #include <cstdlib>
 #include <dirent.h>
 #include <string>
 #include <utility>
-
-//== Enumerations
-
-/// This enumeration lists all the supported languages.
-enum lang_type_e : std::uint8_t {
-  C = 0,  //!< C language
-  CPP,    //!< C++ language
-  H,      //!< C/C++ header
-  HPP,    //!< C++ header
-  UNDEF,  //!< Undefined type.
-};
-
-//== Class/Struct declaration
 
 /// Integer type for counting lines.
 using count_t = unsigned long;
@@ -65,6 +51,9 @@ inline std::string ltrim(const std::string& s, const char* t = " \t\n\r\f\v") {
 //== Main entry
 
 int main(int argc, char* argv[]) {
-  // TODO
+  RunningOpt run_options;
+
+  validate(argc, argv, run_options);
+
   return EXIT_SUCCESS;
 }
