@@ -32,6 +32,7 @@ class FileInfo {
   count_t n_lines{ 0 };      //!< Number of lines.
 
 public:
+  // TODO: Review the need for this constructor.
   /// Ctro.
   FileInfo(std::string fn = "",
            lang_type_e t = UNDEF,
@@ -40,9 +41,7 @@ public:
            count_t nl = 0,
            count_t ni = 0)
       : filename{ std::move(fn) }, type{ t }, n_blank{ nb }, n_comments{ nc }, n_loc{ nl },
-        n_lines{ ni } {
-    /* empty*/
-  }
+        n_lines{ ni } {}
 };
 
 #endif
