@@ -63,6 +63,8 @@ private:
 
   explicit Parser(std::istream& input)
       : m_input{ input }, m_state{ SOURCE }, m_token{ END_OF_FILE } {}
+
+  void parse();
 };
 
 #endif
