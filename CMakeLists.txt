@@ -1,18 +1,24 @@
-cmake_minimum_required(VERSION 3.5)
-project (SlotProject VERSION 1.0.0 LANGUAGES CXX )
+cmake_minimum_required(VERSION 3.31..4.4)
+project(SlocProject VERSION 1.0.0 LANGUAGES CXX)
 
-# Currently CMake (since 2.8.5) supports generation of compilation databases
-# for Unix Makefile builds (Ninja builds in the works) with the option
 # CMAKE_EXPORT_COMPILE_COMMANDS.
-set(CMAKE_EXPORT_COMPILE_COMMANDS 1)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-#=== SETTING VARIABLES ===#
-# Appending to existing flags the correct way (two methods)
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -pedantic")
-# string(APPEND CMAKE_CXX_FLAGS " -Wall -Werror")
+# === SETTING VARIABLES ===
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -Wfatal-errors -pedantic")
 
-#=== Main App ===
-set( APP_NAME "sloc" )
-add_executable( ${APP_NAME} "src/main.cpp"  "src/options.cpp")
-target_include_directories( ${APP_NAME} PRIVATE ${CMAKE_SOURCE_DIR}/lib )
-target_compile_features( ${APP_NAME}  PUBLIC cxx_std_17 )
+# C++17, no compiler extensions.
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_CXX_STANDARD_REQUIRED YES)
+
+# Include directories
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
+# TODO: figure out tcolor.h ... maybe.
+
+# === Libraries ===
+add_library(options src/options.cpp include/options.hpp)
+
+# === Main App ===
+add_executable(sloc src/main.cpp)
+target_link_libraries(sloc PRIVATE options)

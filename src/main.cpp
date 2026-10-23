@@ -6,38 +6,11 @@
  * @date	September, 9th 2026.
  * @remark On 2022-09-9 changed ...
  */
-#include "options.hpp" 
+#include "options.hpp"
 
 #include <cstdlib>
 #include <dirent.h>
 #include <string>
-#include <utility>
-
-/// Integer type for counting lines.
-using count_t = unsigned long;
-/// Stores the file information we are collecting.
-class FileInfo {
-  std::string filename;      //!< the filename.
-  lang_type_e type{ CPP };   //!< the language type.
-  count_t n_blank{ 0 };      //!< # of blank lines in the file.
-  count_t n_comments{ 0 };   //!< # of comment lines.
-  count_t n_docblocks{ 0 };  //!< # of comment lines inside a doc block.
-  count_t n_loc{ 0 };        //!< # lines of code.
-  count_t n_lines{ 0 };      //!< # of lines.
-
-public:
-  /// Ctro.
-  FileInfo(std::string fn = "",
-           lang_type_e t = UNDEF,
-           count_t nb = 0,
-           count_t nc = 0,
-           count_t nl = 0,
-           count_t ni = 0)
-      : filename{ std::move(fn) }, type{ t }, n_blank{ nb }, n_comments{ nc }, n_loc{ nl },
-        n_lines{ ni } {
-    /* empty*/
-  }
-};
 
 //== Aux functions
 
