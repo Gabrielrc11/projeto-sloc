@@ -1,21 +1,14 @@
 #include "options.hpp"
+#include "file_info.h"
 #include "manage_files.hpp"
 
-#include <iostream>
 #include <cstring>
 #include <filesystem>
+#include <iostream>
 
 namespace fs = std::filesystem;
 
-enum file_type {
-  C = 0,
-  CPP,
-  H,
-  HPP,
-  UNDEF,
-};
-
-void usage (std::string_view msg = "") {
+void usage(std::string_view msg = "") {
   if (!msg.empty()) {
     std::cerr << msg << "\n\n";
   }
@@ -39,16 +32,20 @@ void usage (std::string_view msg = "") {
             << "                    Default is to show files in ordem of appearance.\n\n";
 }
 
-int get_file_type (const fs::path& p) {
+file_type_e get_file_type(const fs::path& p) {
   std::string extension = p.extension();
-  if (extension == ".cpp") return CPP;
-  if (extension == ".hpp") return HPP;
-  if (extension == ".c") return C;
-  if (extension == ".h") return H;
+  if (extension == ".cpp")
+    return CPP;
+  if (extension == ".hpp")
+    return HPP;
+  if (extension == ".c")
+    return C;
+  if (extension == ".h")
+    return H;
   return UNDEF;
 }
 
-void validate (int argc, char* argv[], RunningOpt& run_options) {
+void validate(int argc, char* argv[], RunningOpt& run_options) {
   for (int i = 1; i < argc; ++i) {
     if (std::strcmp(argv[i], "-h") == 0 || std::strcmp(argv[i], "--help") == 0) {
       usage();
