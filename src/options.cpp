@@ -1,10 +1,16 @@
-#include "options.hpp"
-#include "file_info.h"
-#include "manage_files.hpp"
+/*!
+ * @file options.cpp
+ * @brief Implementation of RunningOpt.
+ *
+ * @see options.hpp
+ */
 
+#include "options.hpp"
 #include <cstring>
 #include <filesystem>
 #include <iostream>
+#include "file_info.h"
+#include "manage_files.hpp"
 
 namespace fs = std::filesystem;
 
