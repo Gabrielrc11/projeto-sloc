@@ -6,11 +6,12 @@
  * @date	September, 9th 2026.
  * @remark On 2022-09-9 changed ...
  */
-#include "options.hpp"
+#include "../include/options.hpp"
 
 #include <cstdlib>
 #include <dirent.h>
 #include <string>
+#include <iostream>
 
 //== Aux functions
 
@@ -27,6 +28,12 @@ int main(int argc, char* argv[]) {
   RunningOpt run_options;
 
   validate(argc, argv, run_options);
+
+  // WIP: Verify if files is in vector
+  std::cout << "Arquivos carregados: \n\n";
+  for (const auto& file : run_options.input_list) {
+    std::cout << file << "\n" ;
+  }
 
   return EXIT_SUCCESS;
 }
