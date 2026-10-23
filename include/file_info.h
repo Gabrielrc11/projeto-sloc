@@ -1,5 +1,5 @@
 /*!
- * @file fileinfo.h
+ * @file file_info.h
  * @brief Definition of FileInfo class.
  */
 

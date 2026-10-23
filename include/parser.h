@@ -9,7 +9,7 @@
 #include <cstdint>
 #include <fstream>
 #include <istream>
-#include "fileinfo.h"
+#include "file_info.h"
 
 /*!
  * @brief File parser.
