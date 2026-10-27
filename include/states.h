@@ -73,32 +73,26 @@ class String : public State {
 public:
   void handle() override;
 };
-
 class BeforeRaw : public State {
 public:
   void handle() override;
 };
-
 class StartRaw : public State {
 public:
   void handle() override;
 };
-
 class EndRaw : public State {
 public:
   void handle() override;
 };
-
 class StartComment : public State {
 public:
   void handle() override;
 };
-
 class EndMultiComment : public State {
 public:
   void handle() override;
 };
-
 class EndMultiDoc : public State {
 public:
   void handle() override;
