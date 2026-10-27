@@ -1,4 +1,5 @@
 #include "options.hpp"
+#include "manage_files.hpp"
 
 #include <iostream>
 #include <cstring>
@@ -58,14 +59,14 @@ void validate (int argc, char* argv[], RunningOpt& run_options) {
       usage("Error: File is not exists");
       std::exit(EXIT_FAILURE);
     } else if (fs::is_directory(argv[i])) {
-      // TODO search_files and insert_file
+      search_insert_files(argv[i], run_options);
     } else if (fs::is_regular_file(argv[i])) {
       if (get_file_type(argv[i]) == UNDEF) {
         usage("Error: File type is not allowed");
         std::exit(EXIT_FAILURE);
       }
 
-      run_options.input_list.push_back(argv[i]);
+      insert_files(argv[i], run_options);
     } else {
       usage("Error: Unknown option '" + std::string(argv[i]) + "'.");
       std::exit(EXIT_FAILURE);

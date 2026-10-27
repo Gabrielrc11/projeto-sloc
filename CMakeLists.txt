@@ -17,7 +17,7 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
 # TODO: figure out tcolor.h ... maybe.
 
 # === Libraries ===
-add_library(options src/options.cpp include/options.hpp)
+add_library(options src/options.cpp src/manage_files.cpp)
 
 # === Main App ===
 add_executable(sloc src/main.cpp)
