@@ -7,6 +7,7 @@
 
 #include "parser.h"
 #include "file_info.h"
+#include "states.h"
 
 FileInfo Parser::from_file(std::ifstream& file) {
   Parser parser{ file };
@@ -14,14 +15,13 @@ FileInfo Parser::from_file(std::ifstream& file) {
 }
 
 void Parser::transition(State& state) {
-  m_state->exit(*this);
   m_state = &state;
   m_state->enter(*this);
 }
 
 FileInfo& Parser::info() { return m_info; }
 
-Parser::Parser(std::istream& input) : m_input{ input }, m_info{}, m_state{} {}
+Parser::Parser(std::istream& input) : m_input{ input }, m_info{}, m_state{ &Newline::instance() } {}
 
 FileInfo Parser::parse() {
   char last{};

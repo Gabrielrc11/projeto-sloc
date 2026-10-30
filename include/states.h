@@ -37,4 +37,21 @@ protected:
   ~Singleton() = default;
 };
 
+class Newline : public State, public Singleton<Newline> {
+  friend class Singleton<Newline>;
+
+  void read(Parser& parser, const char c) override;
+};
+class StartComment : public State, public Singleton<StartComment> {
+  friend class Singleton<StartComment>;
+
+  void read(Parser& parser, const char c) override;
+};
+class Source : public State, public Singleton<Source> {
+  friend class Singleton<Source>;
+
+  void enter(Parser& parser) override;
+  void read(Parser& parser, const char c) override;
+};
+
 #endif
