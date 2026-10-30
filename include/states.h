@@ -53,5 +53,11 @@ class Source : public State, public Singleton<Source> {
   void enter(Parser& parser) override;
   void read(Parser& parser, const char c) override;
 };
+class SingleComment : public State, public Singleton<SingleComment> {
+  friend class Singleton<SingleComment>;
+
+  void enter(Parser& parser) override;
+  void read(Parser& parser, const char c) override;
+};
 
 #endif

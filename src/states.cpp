@@ -12,14 +12,25 @@
 void Newline::read(Parser& parser, const char c) {
   if (c == '/')
     parser.transition(StartComment::instance());
-  if (not std::isspace(c))
+  else if (not std::isspace(c))
     parser.transition(Source::instance());
 };
 
-void StartComment::read(Parser& parser, const char c) {}
+void StartComment::read(Parser& parser, const char c) {
+  if (c == '/')
+    parser.transition(SingleComment::instance());
+}
 
 void Source::read(Parser& parser, const char c) {
   if (c == '\n')
     parser.transition(Newline::instance());
+  else if (c == '/')
+    parser.transition(StartComment::instance());
 }
 void Source::enter(Parser& parser) { parser.info().n_loc++; }
+
+void SingleComment::read(Parser& parser, const char c) {
+  if (c == '\n')
+    parser.transition(Newline::instance());
+}
+void SingleComment::enter(Parser& parser) { parser.info().n_comments++; }
