@@ -6,96 +6,28 @@
 #ifndef STATES_H
 #define STATES_H
 
+// Forward declaration of Parser to avoid cyclic dependency.
 class Parser;
 
 /*!
  * @brief State class for Parser Finite-state machine.
  */
 class State {
-protected:
-  Parser* m_parser;  //< Back-reference to Parser.
-
 public:
+  virtual void enter([[maybe_unused]] Parser& parser) {};
+  virtual void read(Parser& parser, const char c) = 0;
+  virtual void exit([[maybe_unused]] Parser& parser) {};
   virtual ~State() {};
-
-  void set_parser(Parser* parser) { m_parser = parser; }
-
-  virtual void handle() = 0;
-};
-/*!
- * @brief Updater class for Parser Finite-state machine.
- */
-class Updater : public State {
-public:
-  virtual ~Updater() {};
-
-  virtual void update_info() = 0;
 };
 
-/// States with side effects to FileInfo
-class Source : public Updater {
+class Source : public State {
 public:
-  void handle() override;
-  void update_info() override;
-};
-class SingleDoc : public Updater {
-public:
-  void handle() override;
-  void update_info() override;
-};
-class MultiDoc : public Updater {
-public:
-  void handle() override;
-  void update_info() override;
-};
-class Raw : public Updater {
-public:
-  void handle() override;
-  void update_info() override;
-};
-class SingleComment : public Updater {
-public:
-  void handle() override;
-  void update_info() override;
-};
-class MultiComment : public Updater {
-public:
-  void handle() override;
-  void update_info() override;
-};
+  void enter(Parser& parser) override;
+  void read(Parser& parser, const char c) override;
+  static Source& instance();
 
-/// States with no side effects to FileInfo
-class Start : public State {
-public:
-  void handle() override;
-};
-class String : public State {
-public:
-  void handle() override;
-};
-class BeforeRaw : public State {
-public:
-  void handle() override;
-};
-class StartRaw : public State {
-public:
-  void handle() override;
-};
-class EndRaw : public State {
-public:
-  void handle() override;
-};
-class StartComment : public State {
-public:
-  void handle() override;
-};
-class EndMultiComment : public State {
-public:
-  void handle() override;
-};
-class EndMultiDoc : public State {
-public:
-  void handle() override;
+private:
+  Source() {};
 };
 
 #endif

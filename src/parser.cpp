@@ -13,25 +13,20 @@ FileInfo Parser::from_file(std::ifstream& file) {
   return parser.parse();
 }
 
-char Parser::get_char() const { return m_char; }
-
-void Parser::transition_to(State* state) {
-  if (m_state)
-    delete m_state;
-
-  m_state = state;
-  m_state->set_parser(this);
+void Parser::transition(State& state) {
+  m_state->exit(*this);
+  m_state = &state;
+  m_state->enter(*this);
 }
 
-Parser::~Parser() { delete m_state; }
+FileInfo& Parser::info() { return m_info; }
 
-Parser::Parser(std::istream& input) : m_input{ input }, m_info{}, m_state{ new Start }, m_char{} {
-  m_state->set_parser(this);
-}
+Parser::Parser(std::istream& input) : m_input{ input }, m_info{}, m_state{} {}
 
 FileInfo Parser::parse() {
-  while (m_input.get(m_char))
-    m_state->handle();
+  char last{};
+  while (m_input.get(last))
+    m_state->read(*this, last);
 
   return m_info;
 }
