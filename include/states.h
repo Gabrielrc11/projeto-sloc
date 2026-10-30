@@ -16,18 +16,25 @@ class State {
 public:
   virtual void enter([[maybe_unused]] Parser& parser) {};
   virtual void read(Parser& parser, const char c) = 0;
-  virtual void exit([[maybe_unused]] Parser& parser) {};
-  virtual ~State() {};
 };
 
-class Source : public State {
+/*!
+ * @brief Curiosly Recurring Template Pattern based Singleton implementation.
+ */
+template <class Derived>
+class Singleton {
 public:
-  void enter(Parser& parser) override;
-  void read(Parser& parser, const char c) override;
-  static Source& instance();
+  static Derived& instance() {
+    static Derived single;
+    return single;
+  };
 
-private:
-  Source() {};
+  Singleton(const Singleton&) = delete;
+  Singleton& operator=(const Singleton&) = delete;
+
+protected:
+  Singleton() = default;
+  ~Singleton() = default;
 };
 
 #endif
