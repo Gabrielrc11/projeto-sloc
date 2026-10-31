@@ -32,6 +32,13 @@ public:
   void transition(State& state);
 
   /*!
+   * @brief Transitions parser into another state, without side-effects.
+   *
+   * @param state Pointer to new state.
+   */
+  void soft_transition(State& state);
+
+  /*!
    * @brief Returns reference to underlying FileInfo.
    *
    * @param Reference to underlying FileInfo.
