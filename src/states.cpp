@@ -10,23 +10,32 @@
 #include "parser.h"
 
 void Newline::read(Parser& parser, const char c) {
-  if (c == '/')
+  if (c == '/') {
     parser.transition(StartComment::instance());
-  else if (not std::isspace(c))
+    return;
+  }
+
+  if (not std::isspace(c))
     parser.transition(Source::instance());
 };
 
 void Source::read(Parser& parser, const char c) {
-  if (c == '\n')
+  if (c == '\n') {
     parser.transition(Newline::instance());
-  else if (c == '/')
+    return;
+  }
+
+  if (c == '/')
     parser.transition(StartComment::instance());
 }
 
 void StartComment::read(Parser& parser, const char c) {
-  if (c == '/')
+  if (c == '/') {
     parser.transition(SingleComment::instance());
-  else if (c == '*')
+    return;
+  }
+
+  if (c == '*')
     parser.transition(StartMulti::instance());
 }
 
@@ -48,29 +57,39 @@ void StartMulti::read(Parser& parser, const char c) {
 }
 
 void MultiComment::read(Parser& parser, const char c) {
-  if (c == '\n')
+  if (c == '\n') {
     parser.transition(MultiComment::instance());
-  else if (c == '*')
+    return;
+  }
+
+  if (c == '*')
     parser.transition(EndMultiComment::instance());
 }
 void MultiDoc::read(Parser& parser, const char c) {
-  if (c == '\n')
+  if (c == '\n') {
     parser.transition(MultiDoc::instance());
-  else if (c == '*')
+    return;
+  }
+
+  if (c == '*')
     parser.transition(EndMultiDoc::instance());
 }
 
 void EndMultiDoc::read(Parser& parser, const char c) {
-  if (c == '/')
+  if (c == '/') {
     parser.transition(Newline::instance());
-  else
-    parser.soft_transition(MultiDoc::instance());
+    return;
+  }
+
+  parser.soft_transition(MultiDoc::instance());
 }
 void EndMultiComment::read(Parser& parser, const char c) {
-  if (c == '/')
+  if (c == '/') {
     parser.transition(Newline::instance());
-  else
-    parser.soft_transition(MultiComment::instance());
+    return;
+  }
+
+  parser.soft_transition(MultiComment::instance());
 }
 
 void Source::enter(Parser& parser) { parser.info().n_loc++; }
