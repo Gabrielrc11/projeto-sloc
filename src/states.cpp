@@ -36,7 +36,7 @@ void StartComment::read(Parser& parser, const char c) {
   }
 
   if (c == '*')
-    parser.transition(StartMulti::instance());
+    parser.transition(StartBlock::instance());
 }
 
 void SingleComment::read(Parser& parser, const char c) {
@@ -44,55 +44,55 @@ void SingleComment::read(Parser& parser, const char c) {
     parser.transition(Newline::instance());
 }
 
-void StartMulti::read(Parser& parser, const char c) {
+void StartBlock::read(Parser& parser, const char c) {
   if (c == '*' or c == '!') {
-    parser.transition(MultiDoc::instance());
+    parser.transition(BlockDoc ::instance());
     return;
   }
 
   if (c == '\n')
     parser.info().n_comments++;
 
-  parser.transition(MultiComment::instance());
+  parser.transition(BlockComment::instance());
 }
 
-void MultiComment::read(Parser& parser, const char c) {
+void BlockComment::read(Parser& parser, const char c) {
   if (c == '\n') {
-    parser.transition(MultiComment::instance());
+    parser.transition(BlockComment::instance());
     return;
   }
 
   if (c == '*')
-    parser.transition(EndMultiComment::instance());
+    parser.transition(EndBlockComment::instance());
 }
-void MultiDoc::read(Parser& parser, const char c) {
+void BlockDoc::read(Parser& parser, const char c) {
   if (c == '\n') {
-    parser.transition(MultiDoc::instance());
+    parser.transition(BlockDoc::instance());
     return;
   }
 
   if (c == '*')
-    parser.transition(EndMultiDoc::instance());
+    parser.transition(EndBlockDoc::instance());
 }
 
-void EndMultiDoc::read(Parser& parser, const char c) {
+void EndBlockDoc::read(Parser& parser, const char c) {
   if (c == '/') {
     parser.transition(Newline::instance());
     return;
   }
 
-  parser.soft_transition(MultiDoc::instance());
+  parser.soft_transition(BlockDoc::instance());
 }
-void EndMultiComment::read(Parser& parser, const char c) {
+void EndBlockComment::read(Parser& parser, const char c) {
   if (c == '/') {
     parser.transition(Newline::instance());
     return;
   }
 
-  parser.soft_transition(MultiComment::instance());
+  parser.soft_transition(BlockComment::instance());
 }
 
 void Source::enter(Parser& parser) { parser.info().n_loc++; }
 void SingleComment::enter(Parser& parser) { parser.info().n_comments++; }
-void MultiComment::enter(Parser& parser) { parser.info().n_comments++; }
-void MultiDoc::enter(Parser& parser) { parser.info().n_docblocks++; }
+void BlockComment::enter(Parser& parser) { parser.info().n_comments++; }
+void BlockDoc::enter(Parser& parser) { parser.info().n_docblocks++; }

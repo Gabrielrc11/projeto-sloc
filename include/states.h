@@ -59,30 +59,30 @@ class SingleComment : public State, public Singleton<SingleComment> {
   void enter(Parser& parser) override;
   void read(Parser& parser, const char c) override;
 };
-class StartMulti : public State, public Singleton<StartMulti> {
-  friend class Singleton<StartMulti>;
+class StartBlock : public State, public Singleton<StartBlock> {
+  friend class Singleton<StartBlock>;
 
   void read(Parser& parser, const char c) override;
 };
-class MultiComment : public State, public Singleton<MultiComment> {
-  friend class Singleton<MultiComment>;
-
-  void enter(Parser& parser) override;
-  void read(Parser& parser, const char c) override;
-};
-class MultiDoc : public State, public Singleton<MultiDoc> {
-  friend class Singleton<MultiDoc>;
+class BlockComment : public State, public Singleton<BlockComment> {
+  friend class Singleton<BlockComment>;
 
   void enter(Parser& parser) override;
   void read(Parser& parser, const char c) override;
 };
-class EndMultiComment : public State, public Singleton<EndMultiComment> {
-  friend class Singleton<EndMultiComment>;
+class BlockDoc : public State, public Singleton<BlockDoc> {
+  friend class Singleton<BlockDoc>;
+
+  void enter(Parser& parser) override;
+  void read(Parser& parser, const char c) override;
+};
+class EndBlockComment : public State, public Singleton<EndBlockComment> {
+  friend class Singleton<EndBlockComment>;
 
   void read(Parser& parser, const char c) override;
 };
-class EndMultiDoc : public State, public Singleton<EndMultiDoc> {
-  friend class Singleton<EndMultiDoc>;
+class EndBlockDoc : public State, public Singleton<EndBlockDoc> {
+  friend class Singleton<EndBlockDoc>;
 
   void read(Parser& parser, const char c) override;
 };
