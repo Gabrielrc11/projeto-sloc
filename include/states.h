@@ -59,5 +59,32 @@ class SingleComment : public State, public Singleton<SingleComment> {
   void enter(Parser& parser) override;
   void read(Parser& parser, const char c) override;
 };
+class StartMulti : public State, public Singleton<StartMulti> {
+  friend class Singleton<StartMulti>;
+
+  void read(Parser& parser, const char c) override;
+};
+class MultiComment : public State, public Singleton<MultiComment> {
+  friend class Singleton<MultiComment>;
+
+  void enter(Parser& parser) override;
+  void read(Parser& parser, const char c) override;
+};
+class MultiDoc : public State, public Singleton<MultiDoc> {
+  friend class Singleton<MultiDoc>;
+
+  void enter(Parser& parser) override;
+  void read(Parser& parser, const char c) override;
+};
+class EndMultiComment : public State, public Singleton<EndMultiComment> {
+  friend class Singleton<EndMultiComment>;
+
+  void read(Parser& parser, const char c) override;
+};
+class EndMultiDoc : public State, public Singleton<EndMultiDoc> {
+  friend class Singleton<EndMultiDoc>;
+
+  void read(Parser& parser, const char c) override;
+};
 
 #endif
