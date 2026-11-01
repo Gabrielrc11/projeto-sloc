@@ -17,8 +17,16 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
 # TODO: figure out tcolor.h ... maybe.
 
 # === Libraries ===
-add_library(options src/options.cpp src/manage_files.cpp)
+# RunningOptions
+add_library(options src/options.cpp include/options.hpp src/manage_files.cpp)
+
+# States for parser class
+add_library(states src/states.cpp include/states.h)
+
+# Parser class
+add_library(parser src/parser.cpp include/parser.h)
+target_link_libraries(parser PRIVATE states)
 
 # === Main App ===
 add_executable(sloc src/main.cpp)
-target_link_libraries(sloc PRIVATE options)
+target_link_libraries(sloc PRIVATE options parser)

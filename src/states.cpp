@@ -1,0 +1,98 @@
+/*!
+ * @file states.cpp
+ * @brief Implementation of States handlers and updaters.
+ *
+ * @see states.h
+ */
+
+#include "states.h"
+#include <cctype>
+#include "parser.h"
+
+void Newline::read(Parser& parser, const char c) {
+  if (c == '/') {
+    parser.transition(StartComment::instance());
+    return;
+  }
+
+  if (not std::isspace(c))
+    parser.transition(Source::instance());
+};
+
+void Source::read(Parser& parser, const char c) {
+  if (c == '\n') {
+    parser.transition(Newline::instance());
+    return;
+  }
+
+  if (c == '/')
+    parser.transition(StartComment::instance());
+}
+
+void StartComment::read(Parser& parser, const char c) {
+  if (c == '/') {
+    parser.transition(SingleComment::instance());
+    return;
+  }
+
+  if (c == '*')
+    parser.transition(StartBlock::instance());
+}
+
+void SingleComment::read(Parser& parser, const char c) {
+  if (c == '\n')
+    parser.transition(Newline::instance());
+}
+
+void StartBlock::read(Parser& parser, const char c) {
+  if (c == '*' or c == '!') {
+    parser.transition(BlockDoc ::instance());
+    return;
+  }
+
+  if (c == '\n')
+    parser.info().n_comments++;
+
+  parser.transition(BlockComment::instance());
+}
+
+void BlockComment::read(Parser& parser, const char c) {
+  if (c == '\n') {
+    parser.transition(BlockComment::instance());
+    return;
+  }
+
+  if (c == '*')
+    parser.transition(EndBlockComment::instance());
+}
+void BlockDoc::read(Parser& parser, const char c) {
+  if (c == '\n') {
+    parser.transition(BlockDoc::instance());
+    return;
+  }
+
+  if (c == '*')
+    parser.transition(EndBlockDoc::instance());
+}
+
+void EndBlockDoc::read(Parser& parser, const char c) {
+  if (c == '/') {
+    parser.transition(Newline::instance());
+    return;
+  }
+
+  parser.soft_transition(BlockDoc::instance());
+}
+void EndBlockComment::read(Parser& parser, const char c) {
+  if (c == '/') {
+    parser.transition(Newline::instance());
+    return;
+  }
+
+  parser.soft_transition(BlockComment::instance());
+}
+
+void Source::enter(Parser& parser) { parser.info().n_loc++; }
+void SingleComment::enter(Parser& parser) { parser.info().n_comments++; }
+void BlockComment::enter(Parser& parser) { parser.info().n_comments++; }
+void BlockDoc::enter(Parser& parser) { parser.info().n_docblocks++; }
