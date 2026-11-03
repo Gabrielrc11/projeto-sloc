@@ -45,7 +45,12 @@ void SingleComment::read(Parser& parser, const char c) {
 }
 
 void StartBlock::read(Parser& parser, const char c) {
-  if (c == '*' or c == '!') {
+  if (c == '*') {
+    parser.transition(StartDocBlock::instance());
+    return;
+  }
+
+  if (c == '!') {
     parser.transition(BlockDoc ::instance());
     return;
   }
@@ -54,6 +59,17 @@ void StartBlock::read(Parser& parser, const char c) {
     parser.info().n_comments++;
 
   parser.transition(BlockComment::instance());
+}
+
+void StartDocBlock::read(Parser& parser, const char c) {
+  if (c == '/') {
+    parser.info().n_comments++;
+    parser.soft_transition(Newline::instance());
+
+    return;
+  }
+
+  parser.transition(BlockDoc::instance());
 }
 
 void BlockComment::read(Parser& parser, const char c) {

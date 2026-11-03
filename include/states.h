@@ -70,6 +70,11 @@ class BlockComment : public State, public Singleton<BlockComment> {
   void enter(Parser& parser) override;
   void read(Parser& parser, const char c) override;
 };
+class StartDocBlock : public State, public Singleton<StartDocBlock> {
+  friend class Singleton<StartDocBlock>;
+
+  void read(Parser& parser, const char c) override;
+};
 class BlockDoc : public State, public Singleton<BlockDoc> {
   friend class Singleton<BlockDoc>;
 
