@@ -6,10 +6,10 @@
 #ifndef PARSER_H
 #define PARSER_H
 
-#include <cstdint>
 #include <fstream>
 #include <istream>
 #include "file_info.h"
+#include "states.h"
 
 /*!
  * @brief File parser.
@@ -22,49 +22,37 @@ public:
    * @param file File stream to be parsed.
    * @return A FileInfo from the provided file.
    */
-  static FileInfo from_file(std::ifstream file);
+  static FileInfo from_file(std::ifstream& file);
+
+  /*!
+   * @brief Transitions parser into another state.
+   *
+   * @param state Pointer to new state.
+   */
+  void transition(State& state);
+
+  /*!
+   * @brief Transitions parser into another state, without side-effects.
+   *
+   * @param state Pointer to new state.
+   */
+  void soft_transition(State& state);
+
+  /*!
+   * @brief Returns reference to underlying FileInfo.
+   *
+   * @param Reference to underlying FileInfo.
+   */
+  FileInfo& info();
 
 private:
-  /*!
-   * @brief States for Parser Finite State Machine.
-   */
-  enum state_e : uint8_t {
-    SOURCE = 0,       //< Source code.
-    STRING,           //< String.
-    RAW_STRING,       //< Raw string.
-    SINGLE_COMMENT,   //< Single line comment.
-    MULTI_COMMENT,    //< Multiple line comment.
-    DOXYGEN_COMMENT,  //< Doxygen comment.
-    UNDEFINED         //< Undefined state.
-  };
-
-  /*!
-   * @brief Tokens for characters which could trigger a state change.
-   *
-   * Tokens are sorted in ASCII table ordering.
-   */
-  enum token_e : uint8_t {
-    END_OF_FILE = 0,    //< EOF.
-    LINE_FEED,          //< New line \n.
-    EXCLAMATION,        //< Exclamation mark !.
-    QUOTATION,          //< Quotation mark ".
-    LEFT_PARENTHESIS,   //< Left parenthesis (.
-    RIGHT_PARENTHESIS,  //< Right parenthesis ).
-    ASTERISK,           //< Asterisk *.
-    SLASH,              //< Slash /.
-    LESS_THAN,          //< Less than mark <.
-    UPPER_R,            //< Uppercase R.
-    BACKSLASH           //< Backslash \.
-  };
-
   std::istream& m_input;  //< Input stream reference.
-  state_e m_state;        //< Current state.
-  token_e m_token;        //< Last token read.
+  FileInfo m_info;        //< Collected File Info.
+  State* m_state;         //< Pointer to current state.
 
-  explicit Parser(std::istream& input)
-      : m_input{ input }, m_state{ SOURCE }, m_token{ END_OF_FILE } {}
+  explicit Parser(std::istream& input);
 
-  void parse();
+  FileInfo parse();
 };
 
 #endif
