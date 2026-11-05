@@ -120,11 +120,21 @@ void EndBlockDoc::read(Parser& parser, const char c) {
     return;
   }
 
+  if (c == '\n') {
+    parser.transition(BlockDoc::instance());
+    return;
+  }
+
   parser.soft_transition(BlockDoc::instance());
 }
 void EndBlockComment::read(Parser& parser, const char c) {
   if (c == '/') {
     parser.transition(Newline::instance());
+    return;
+  }
+
+  if (c == '\n') {
+    parser.transition(BlockComment::instance());
     return;
   }
 
