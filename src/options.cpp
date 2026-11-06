@@ -71,6 +71,9 @@ void validate(int argc, char* argv[], RunningOpt& run_options) {
   for (int i = 1; i < argc; ++i) {
     if (std::strcmp(argv[i], "-r") == 0) {
       continue;
+    } else if (argv[i][0] == '-') {
+      usage("Error: Unknown option '" + std::string(argv[i]) + "'.");
+      std::exit(EXIT_FAILURE);
     } else if (!fs::exists(argv[i])) {
       usage("Error: File is not exists");
       std::exit(EXIT_FAILURE);
