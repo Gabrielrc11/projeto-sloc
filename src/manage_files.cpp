@@ -4,7 +4,10 @@
 #include <filesystem>
 
 void insert_files(std::string dir, RunningOpt& run_options) {
-  run_options.input_list.push_back(dir);
+  FileInfo info;
+  info.filename = dir;
+  info.type = get_file_type(dir);
+  run_options.input_list.push_back(info);
 }
 
 void search_insert_files(std::string dir, RunningOpt& run_options) {

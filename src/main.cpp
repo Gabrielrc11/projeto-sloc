@@ -23,11 +23,11 @@
 std::vector<FileInfo> get_info(const RunningOpt& run_options) {
   std::vector<FileInfo> files_info;
 
-  for (const auto& filename : run_options.input_list) {
-    std::ifstream file{ filename };
+  for (const auto& input : run_options.input_list) {
+    std::ifstream file{ input.filename };
     FileInfo info = Parser::from_file(file);
-    info.filename = filename;
-    info.type = get_file_type(filename);
+    info.filename = input.filename;
+    info.type = input.type;
     files_info.push_back(info);
   }
 

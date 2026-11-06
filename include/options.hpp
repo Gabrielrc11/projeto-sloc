@@ -7,7 +7,7 @@
 #include <filesystem>
 
 struct RunningOpt {
-  std::vector<std::string> input_list;
+  std::vector<FileInfo> input_list;
   bool help = false;
   bool recursively = false;
 };
