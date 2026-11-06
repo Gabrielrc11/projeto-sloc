@@ -57,14 +57,20 @@ void validate(int argc, char* argv[], RunningOpt& run_options) {
     std::exit(EXIT_FAILURE);
   }
 
-  bool input_empty = true;
-
   for (int i = 1; i < argc; ++i) {
     if (std::strcmp(argv[i], "-h") == 0 || std::strcmp(argv[i], "--help") == 0) {
       usage();
       std::exit(EXIT_SUCCESS);
     } else if (std::strcmp(argv[i], "-r") == 0) {
       run_options.recursively = true;
+    }
+  }
+
+  bool input_empty = true;
+
+  for (int i = 1; i < argc; ++i) {
+    if (std::strcmp(argv[i], "-r") == 0) {
+      continue;
     } else if (!fs::exists(argv[i])) {
       usage("Error: File is not exists");
       std::exit(EXIT_FAILURE);
