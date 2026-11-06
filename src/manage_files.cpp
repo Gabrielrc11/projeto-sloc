@@ -21,8 +21,17 @@ void search_insert_files(std::string dir, RunningOpt& run_options) {
 
 std::string language(std::string file) {
   std::string language;
-  if (get_file_type(file) == CPP || (get_file_type(file) == HPP) || (get_file_type(file) == H)) {
+  if (get_file_type(file) == CPP) {
     language = "C++";
+  } else if (get_file_type(file) == C) {
+    language = "C";
+  } else if (get_file_type(file) == H) {
+    language = "C/C++ header";
+  } else if (get_file_type(file) == HPP) {
+    language = "C++ header";
+  } else {
+    language = "UNDEF";
   }
+
   return language;
 }

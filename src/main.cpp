@@ -7,26 +7,43 @@
  * @remark On 2022-09-9 changed ...
  */
 
+#include <algorithm>
 #include <cstdlib>
 #include <dirent.h>
 #include <fstream>
+#include <iomanip>
 #include <iostream>
 #include <string>
+#include <vector>
 #include "file_info.h"
 #include "options.hpp"
 #include "parser.h"
 #include "manage_files.hpp"
 
-void exit(RunningOpt& run_options) {
+std::vector<FileInfo> get_info(const RunningOpt& run_options) {
+  std::vector<FileInfo> files_info;
+
+  for (const auto& filename : run_options.input_list) {
+    std::ifstream file{ filename };
+    FileInfo info = Parser::from_file(file);
+    info.filename = filename;
+    info.type = get_file_type(filename);
+    files_info.push_back(info);
+  }
+
+  return files_info;
+}
+
+void exit(const std::vector<FileInfo>& files_info) {
   std::string sep(130, '-'); // Number of separators ("-")
 
   size_t max_len = std::string("Filename").size(); // Minimum max_len is characters of string "Filename"
-  for (const auto& file : run_options.input_list) {
-    max_len = std::max(max_len, file.size());
+  for (const auto& info : files_info) {
+    max_len = std::max(max_len, info.filename.size());
   }
   max_len += 10; // Gap into headers
 
-  std::cout << "Files processed: " << run_options.input_list.size() << "\n"
+  std::cout << "Files processed: " << files_info.size() << "\n"
             << sep << "\n"
             << std::left
             << std::setw(max_len) << "Filename"
@@ -38,11 +55,38 @@ void exit(RunningOpt& run_options) {
             << "# of lines\n"
             << sep << "\n";
 
-  for (const auto& file : run_options.input_list) {
-    std::cout << std::setw(max_len) << file
-              << std::setw(20) << language(file)
-              << "\n";
+  int comments_sum = 0;
+  int docblocks_sum = 0;
+  int blank_sum = 0;
+  int loc_sum = 0;
+  int lines_sum = 0;
+
+  for (const auto& info : files_info) {
+    std::cout << std::setw(max_len) << info.filename
+              << std::setw(20) << language(info.filename)
+              << std::setw(15) << info.n_comments
+              << std::setw(15) << info.n_docblocks
+              << std::setw(15) << info.n_blank
+              << std::setw(15) << info.n_loc
+              << info.n_lines << "\n";
+
+    comments_sum += info.n_comments;
+    docblocks_sum += info.n_docblocks;
+    blank_sum += info.n_blank;
+    loc_sum += info.n_loc;
+    lines_sum += info.n_lines;
   }
+
+  std::cout << sep << "\n"
+            << "SUM"
+            << std::right
+            << std::setw(max_len+19) << comments_sum
+            << std::setw(15) << docblocks_sum
+            << std::setw(14) << blank_sum
+            << std::setw(17) << loc_sum
+            << std::setw(15) << loc_sum
+            << lines_sum << "\n"
+            << sep << "\n";
 }
 
 int main(int argc, char* argv[]) {
@@ -50,7 +94,9 @@ int main(int argc, char* argv[]) {
 
   validate(argc, argv, run_options);
 
-  exit(run_options);
+  std::vector<FileInfo> files_info = get_info(run_options);
+
+  exit(files_info);
 
   return EXIT_SUCCESS;
 }
