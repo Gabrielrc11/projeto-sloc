@@ -9,7 +9,7 @@
 #include <cctype>
 #include "parser.h"
 
-void Blank::read(Parser& parser, const char c) {
+void Empty::read(Parser& parser, const char c) {
   if (c == '/') {
     parser.transition(StartComment::instance());
     return;
@@ -17,7 +17,7 @@ void Blank::read(Parser& parser, const char c) {
 
   if (c == '\n') {
     parser.info().n_blank++;
-    parser.transition(Blank::instance());
+    parser.transition(Empty::instance());
     return;
   }
 
@@ -25,14 +25,14 @@ void Blank::read(Parser& parser, const char c) {
     parser.transition(Source::instance());
 };
 
-void Newline::read(Parser& parser, const char c) {
+void Content::read(Parser& parser, const char c) {
   if (c == '/') {
     parser.transition(StartComment::instance());
     return;
   }
 
   if (c == '\n') {
-    parser.transition(Blank::instance());
+    parser.transition(Empty::instance());
     return;
   }
 
@@ -42,7 +42,7 @@ void Newline::read(Parser& parser, const char c) {
 
 void Source::read(Parser& parser, const char c) {
   if (c == '\n') {
-    parser.transition(Blank::instance());
+    parser.transition(Empty::instance());
     return;
   }
 
@@ -62,7 +62,7 @@ void StartComment::read(Parser& parser, const char c) {
 
 void SingleComment::read(Parser& parser, const char c) {
   if (c == '\n')
-    parser.transition(Blank::instance());
+    parser.transition(Empty::instance());
 }
 
 void StartBlock::read(Parser& parser, const char c) {
@@ -85,7 +85,7 @@ void StartBlock::read(Parser& parser, const char c) {
 void StartDocBlock::read(Parser& parser, const char c) {
   if (c == '/') {
     parser.info().n_comments++;
-    parser.soft_transition(Newline::instance());
+    parser.soft_transition(Content::instance());
 
     return;
   }
@@ -116,7 +116,7 @@ void BlockDoc::read(Parser& parser, const char c) {
 
 void EndBlockDoc::read(Parser& parser, const char c) {
   if (c == '/') {
-    parser.transition(Newline::instance());
+    parser.transition(Content::instance());
     return;
   }
 
@@ -129,7 +129,7 @@ void EndBlockDoc::read(Parser& parser, const char c) {
 }
 void EndBlockComment::read(Parser& parser, const char c) {
   if (c == '/') {
-    parser.transition(Newline::instance());
+    parser.transition(Content::instance());
     return;
   }
 
@@ -141,7 +141,7 @@ void EndBlockComment::read(Parser& parser, const char c) {
   parser.soft_transition(BlockComment::instance());
 }
 
-void Blank::enter(Parser& parser) { parser.info().n_lines++; }
+void Empty::enter(Parser& parser) { parser.info().n_lines++; }
 void Source::enter(Parser& parser) { parser.info().n_loc++; }
 void SingleComment::enter(Parser& parser) { parser.info().n_comments++; }
 void BlockComment::enter(Parser& parser) { parser.info().n_comments++; }

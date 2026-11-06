@@ -24,7 +24,7 @@ void Parser::soft_transition(State& state) { m_state = &state; }
 FileInfo& Parser::info() { return m_info; }
 
 Parser::Parser(std::istream& input) : m_input{ input }, m_info{}, m_state{} {
-  transition(Newline::instance());
+  transition(Empty::instance());
 }
 
 FileInfo Parser::parse() {
