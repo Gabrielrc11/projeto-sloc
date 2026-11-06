@@ -25,6 +25,10 @@ std::vector<FileInfo> get_info(const RunningOpt& run_options) {
 
   for (const auto& input : run_options.input_list) {
     std::ifstream file{ input.filename };
+    if (!file.is_open()) {
+      std::cerr << "Sorry, unable to read " << input.filename << "\n";
+      std::exit(EXIT_FAILURE);
+    }
     FileInfo info = Parser::from_file(file);
     info.filename = input.filename;
     info.type = input.type;
