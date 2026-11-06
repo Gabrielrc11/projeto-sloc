@@ -52,6 +52,13 @@ file_type_e get_file_type(const fs::path& p) {
 }
 
 void validate(int argc, char* argv[], RunningOpt& run_options) {
+  if (argc == 1) {
+    usage();
+    std::exit(EXIT_FAILURE);
+  }
+
+  bool input_empty = true;
+
   for (int i = 1; i < argc; ++i) {
     if (std::strcmp(argv[i], "-h") == 0 || std::strcmp(argv[i], "--help") == 0) {
       usage();
@@ -62,6 +69,7 @@ void validate(int argc, char* argv[], RunningOpt& run_options) {
       usage("Error: File is not exists");
       std::exit(EXIT_FAILURE);
     } else if (fs::is_directory(argv[i])) {
+      input_empty = false;
       search_insert_files(argv[i], run_options);
     } else if (fs::is_regular_file(argv[i])) {
       if (get_file_type(argv[i]) == UNDEF) {
@@ -69,10 +77,16 @@ void validate(int argc, char* argv[], RunningOpt& run_options) {
         std::exit(EXIT_FAILURE);
       }
 
+      input_empty = false;
       insert_files(argv[i], run_options);
     } else {
       usage("Error: Unknown option '" + std::string(argv[i]) + "'.");
       std::exit(EXIT_FAILURE);
     }
+  }
+
+  if (input_empty) {
+    usage("Error: Input file or directory empty.");
+    std::exit(EXIT_FAILURE);
   }
 }
