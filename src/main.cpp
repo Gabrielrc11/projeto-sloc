@@ -7,36 +7,100 @@
  * @remark On 2022-09-9 changed ...
  */
 
+#include <algorithm>
 #include <cstdlib>
 #include <dirent.h>
 #include <fstream>
+#include <iomanip>
 #include <iostream>
 #include <string>
+#include <vector>
 #include "file_info.h"
 #include "options.hpp"
 #include "parser.h"
+#include "manage_files.hpp"
 
-//== Aux functions
+std::vector<FileInfo> get_info(const RunningOpt& run_options) {
+  std::vector<FileInfo> files_info;
 
-// trim from left
-inline std::string ltrim(const std::string& s, const char* t = " \t\n\r\f\v") {
-  std::string clone{ s };
-  clone.erase(0, clone.find_first_not_of(t));
-  return clone;
+  for (const auto& input : run_options.input_list) {
+    std::ifstream file{ input.filename };
+    if (!file.is_open()) {
+      std::cerr << "Sorry, unable to read " << input.filename << "\n";
+      std::exit(EXIT_FAILURE);
+    }
+    FileInfo info = Parser::from_file(file);
+    info.filename = input.filename;
+    info.type = input.type;
+    files_info.push_back(info);
+  }
+
+  return files_info;
 }
 
-//== Main entry
+void exit(const std::vector<FileInfo>& files_info) {
+  std::string sep(130, '-'); // Number of separators ("-")
+
+  size_t max_len = std::string("Filename").size(); // Minimum max_len is characters of string "Filename"
+  for (const auto& info : files_info) {
+    max_len = std::max(max_len, info.filename.size());
+  }
+  max_len += 10; // Gap into headers
+
+  std::cout << "Files processed: " << files_info.size() << "\n"
+            << sep << "\n"
+            << std::left
+            << std::setw(max_len) << "Filename"
+            << std::setw(20) << "Language"
+            << std::setw(15) << "Comments"
+            << std::setw(15) << "Dox Comments"
+            << std::setw(15) << "Blank"
+            << std::setw(15) << "Code"
+            << "# of lines\n"
+            << sep << "\n";
+
+  int comments_sum = 0;
+  int docblocks_sum = 0;
+  int blank_sum = 0;
+  int loc_sum = 0;
+  int lines_sum = 0;
+
+  for (const auto& info : files_info) {
+    std::cout << std::setw(max_len) << info.filename
+              << std::setw(20) << language(info.filename)
+              << std::setw(15) << info.n_comments
+              << std::setw(15) << info.n_docblocks
+              << std::setw(15) << info.n_blank
+              << std::setw(15) << info.n_loc
+              << info.n_lines << "\n";
+
+    comments_sum += info.n_comments;
+    docblocks_sum += info.n_docblocks;
+    blank_sum += info.n_blank;
+    loc_sum += info.n_loc;
+    lines_sum += info.n_lines;
+  }
+
+  std::cout << sep << "\n"
+            << "SUM"
+            << std::right
+            << std::setw(max_len+19) << comments_sum
+            << std::setw(15) << docblocks_sum
+            << std::setw(14) << blank_sum
+            << std::setw(17) << loc_sum
+            << std::setw(15) << loc_sum
+            << lines_sum << "\n"
+            << sep << "\n";
+}
 
 int main(int argc, char* argv[]) {
   RunningOpt run_options;
 
   validate(argc, argv, run_options);
 
-  // WIP: Verify if files is in vector
-  std::cout << "Arquivos carregados: \n\n";
-  for (const auto& file : run_options.input_list) {
-    std::cout << file << "\n";
-  }
+  std::vector<FileInfo> files_info = get_info(run_options);
+
+  exit(files_info);
 
   return EXIT_SUCCESS;
 }

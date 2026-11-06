@@ -4,7 +4,10 @@
 #include <filesystem>
 
 void insert_files(std::string dir, RunningOpt& run_options) {
-  run_options.input_list.push_back(dir);
+  FileInfo info;
+  info.filename = dir;
+  info.type = get_file_type(dir);
+  run_options.input_list.push_back(info);
 }
 
 void search_insert_files(std::string dir, RunningOpt& run_options) {
@@ -17,4 +20,21 @@ void search_insert_files(std::string dir, RunningOpt& run_options) {
       insert_files(dir_entry.path(), run_options);
     }
   }
+}
+
+std::string language(std::string file) {
+  std::string language;
+  if (get_file_type(file) == CPP) {
+    language = "C++";
+  } else if (get_file_type(file) == C) {
+    language = "C";
+  } else if (get_file_type(file) == H) {
+    language = "C/C++ header";
+  } else if (get_file_type(file) == HPP) {
+    language = "C++ header";
+  } else {
+    language = "UNDEF";
+  }
+
+  return language;
 }
