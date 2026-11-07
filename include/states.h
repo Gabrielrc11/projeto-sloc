@@ -37,8 +37,14 @@ protected:
   ~Singleton() = default;
 };
 
-class Newline : public State, public Singleton<Newline> {
-  friend class Singleton<Newline>;
+class Empty : public State, public Singleton<Empty> {
+  friend class Singleton<Empty>;
+
+  void enter(Parser& parser) override;
+  void read(Parser& parser, const char c) override;
+};
+class Content : public State, public Singleton<Content> {
+  friend class Singleton<Content>;
 
   void read(Parser& parser, const char c) override;
 };
@@ -68,6 +74,11 @@ class BlockComment : public State, public Singleton<BlockComment> {
   friend class Singleton<BlockComment>;
 
   void enter(Parser& parser) override;
+  void read(Parser& parser, const char c) override;
+};
+class StartDocBlock : public State, public Singleton<StartDocBlock> {
+  friend class Singleton<StartDocBlock>;
+
   void read(Parser& parser, const char c) override;
 };
 class BlockDoc : public State, public Singleton<BlockDoc> {
