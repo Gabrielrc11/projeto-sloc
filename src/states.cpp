@@ -96,8 +96,10 @@ void StartComment::read(Parser& parser, const char c) {
     return;
   }
 
-  if (c == '*')
+  if (c == '*') {
     parser.transition(StartBlock::instance());
+    return;
+  }
 }
 
 void SingleComment::read(Parser& parser, const char c) {
