@@ -142,8 +142,11 @@ void BlockComment::read(Parser& parser, const char c) {
     return;
   }
 
-  if (c == '*')
-    parser.transition(EndBlockComment::instance());
+  if (c == '*') {
+    parser.set_fallback(this->instance());
+    parser.transition(EndBlock::instance());
+    return;
+  }
 }
 void BlockDoc::read(Parser& parser, const char c) {
   if (c == '\n') {
@@ -152,35 +155,25 @@ void BlockDoc::read(Parser& parser, const char c) {
     return;
   }
 
-  if (c == '*')
-    parser.transition(EndBlockDoc::instance());
+  if (c == '*') {
+    parser.set_fallback(this->instance());
+    parser.transition(EndBlock::instance());
+    return;
+  }
 }
 
-void EndBlockDoc::read(Parser& parser, const char c) {
+void EndBlock::read(Parser& parser, const char c) {
   if (c == '/') {
     parser.transition(Content::instance());
     return;
   }
 
   if (c == '\n') {
-    parser.transition(BlockDoc::instance());
+    parser.transition(parser.fallback());
     return;
   }
 
-  parser.soft_transition(BlockDoc::instance());
-}
-void EndBlockComment::read(Parser& parser, const char c) {
-  if (c == '/') {
-    parser.transition(Content::instance());
-    return;
-  }
-
-  if (c == '\n') {
-    parser.transition(BlockComment::instance());
-    return;
-  }
-
-  parser.soft_transition(BlockComment::instance());
+  parser.soft_transition(parser.fallback());
 }
 
 void Empty::enter(Parser& parser) { parser.info().n_lines++; }

@@ -103,13 +103,8 @@ class BlockDoc : public State, public Singleton<BlockDoc> {
   void enter(Parser& parser) override;
   void read(Parser& parser, const char c) override;
 };
-class EndBlockComment : public State, public Singleton<EndBlockComment> {
-  friend class Singleton<EndBlockComment>;
-
-  void read(Parser& parser, const char c) override;
-};
-class EndBlockDoc : public State, public Singleton<EndBlockDoc> {
-  friend class Singleton<EndBlockDoc>;
+class EndBlock : public State, public Singleton<EndBlock> {
+  friend class Singleton<EndBlock>;
 
   void read(Parser& parser, const char c) override;
 };
