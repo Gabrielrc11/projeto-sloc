@@ -38,6 +38,45 @@ std::vector<FileInfo> get_info(const RunningOpt& run_options) {
   return files_info;
 }
 
+bool order_type(const FileInfo& a, const FileInfo& b, char field) {
+  if (field == 'f') {
+    return a.filename < b.filename;
+  } else if (field == 't') {
+    return language(a.filename) < language(b.filename);
+  } else if (field == 'c') {
+    return a.n_comments < b.n_comments;
+  } else if (field == 'd') {
+    return a.n_docblocks < b.n_docblocks;
+  } else if (field == 'b') {
+    return a.n_blank < b.n_blank;
+  } else if (field == 's') {
+    return a.n_loc < b.n_loc;
+  } else {
+    return a.n_lines < b.n_lines;
+  }
+}
+
+struct FileInfoComparator {
+  char field;
+  bool descending;
+
+  bool operator()(const FileInfo& a, const FileInfo& b) const {
+    if (descending) {
+      return order_type(b, a, field);
+    }
+    return order_type(a, b, field);
+  }
+};
+
+void sort(std::vector<FileInfo>& files_info, const RunningOpt& run_options) {
+  if (run_options.sort_field.empty()) {
+    return;
+  }
+
+  FileInfoComparator comparator{ run_options.sort_field[0], run_options.sort_descending };
+  std::sort(files_info.begin(), files_info.end(), comparator);
+}
+
 void exit(const std::vector<FileInfo>& files_info) {
   std::string sep(130, '-'); // Number of separators ("-")
 
@@ -99,6 +138,8 @@ int main(int argc, char* argv[]) {
   validate(argc, argv, run_options);
 
   std::vector<FileInfo> files_info = get_info(run_options);
+
+  sort(files_info, run_options);
 
   exit(files_info);
 

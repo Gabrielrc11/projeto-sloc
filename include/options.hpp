@@ -10,6 +10,8 @@ struct RunningOpt {
   std::vector<FileInfo> input_list;
   bool help = false;
   bool recursively = false;
+  std::string sort_field;
+  bool sort_descending = false;
 };
 
 namespace fs = std::filesystem;
