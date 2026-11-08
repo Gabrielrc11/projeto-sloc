@@ -120,16 +120,18 @@ void exit(const std::vector<FileInfo>& files_info) {
     lines_sum += info.n_lines;
   }
 
-  std::cout << sep << "\n"
-            << "SUM"
-            << std::right
-            << std::setw(max_len+19) << comments_sum
-            << std::setw(15) << docblocks_sum
-            << std::setw(14) << blank_sum
-            << std::setw(17) << loc_sum
-            << std::setw(15) << loc_sum
-            << lines_sum << "\n"
-            << sep << "\n";
+  std::cout << sep << "\n";
+
+  if (files_info.size() > 1) {
+    std::cout << std::setw(max_len) << "SUM"
+              << std::setw(20) << ""
+              << std::setw(15) << comments_sum
+              << std::setw(15) << docblocks_sum
+              << std::setw(15) << blank_sum
+              << std::setw(15) << loc_sum
+              << lines_sum << "\n"
+              << sep << "\n";
+  }
 }
 
 int main(int argc, char* argv[]) {
