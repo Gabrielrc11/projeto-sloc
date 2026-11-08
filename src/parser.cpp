@@ -21,10 +21,15 @@ void Parser::transition(State& state) {
 
 void Parser::soft_transition(State& state) { m_state = &state; }
 
+void Parser::set_fallback(State& state) { m_fallback = &state; }
+
+State& Parser::fallback() { return *m_fallback; }
+
 FileInfo& Parser::info() { return m_info; }
 
-Parser::Parser(std::istream& input) : m_input{ input }, m_info{}, m_state{} {
+Parser::Parser(std::istream& input) : m_input{ input }, m_info{}, m_state{}, m_fallback{} {
   transition(Empty::instance());
+  set_fallback(Empty::instance());
 }
 
 FileInfo Parser::parse() {
