@@ -11,13 +11,17 @@ void insert_files(std::string dir, RunningOpt& run_options) {
 }
 
 void search_insert_files(std::string dir, RunningOpt& run_options) {
-  if (run_options.recursively) {  
-    for (auto const& dir_entry : std::filesystem::recursive_directory_iterator{dir}) { 
-      insert_files(dir_entry.path(), run_options);
+  if (run_options.recursively) {
+    for (auto const& dir_entry : std::filesystem::recursive_directory_iterator{dir}) {
+      if (get_file_type(dir_entry.path()) != UNDEF) {
+        insert_files(dir_entry.path(), run_options);
+      }
     }
   } else {
-    for (auto const& dir_entry : std::filesystem::directory_iterator{dir}) { 
-      insert_files(dir_entry.path(), run_options);
+    for (auto const& dir_entry : std::filesystem::directory_iterator{dir}) {
+      if (get_file_type(dir_entry.path()) != UNDEF) {
+        insert_files(dir_entry.path(), run_options);
+      }
     }
   }
 }
