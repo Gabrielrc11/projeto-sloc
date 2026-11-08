@@ -59,6 +59,22 @@ class Source : public State, public Singleton<Source> {
   void enter(Parser& parser) override;
   void read(Parser& parser, const char c) override;
 };
+class String : public State, public Singleton<String> {
+  friend class Singleton<String>;
+
+  void read(Parser& parser, const char c) override;
+};
+class Char : public State, public Singleton<Char> {
+  friend class Singleton<Char>;
+
+  void read(Parser& parser, const char c) override;
+};
+class Escape : public State, public Singleton<Escape> {
+  friend class Singleton<Escape>;
+
+  void read(Parser& parser, const char c) override;
+};
+
 class SingleComment : public State, public Singleton<SingleComment> {
   friend class Singleton<SingleComment>;
 

@@ -46,8 +46,48 @@ void Source::read(Parser& parser, const char c) {
     return;
   }
 
+  if (c == '\"') {
+    parser.transition(String::instance());
+    return;
+  }
+
+  if (c == '\'') {
+    parser.transition(Char::instance());
+    return;
+  }
+
   if (c == '/')
     parser.transition(StartComment::instance());
+}
+
+void String::read(Parser& parser, const char c) {
+  if (c == '\\') {
+    parser.set_fallback(this->instance());
+    parser.transition(Escape::instance());
+    return;
+  }
+
+  if (c == '\"') {
+    parser.soft_transition(Source::instance());
+    return;
+  }
+}
+void Char::read(Parser& parser, const char c) {
+  if (c == '\\') {
+    parser.set_fallback(this->instance());
+    parser.transition(Escape::instance());
+    return;
+  }
+
+  if (c == '\'') {
+    parser.soft_transition(Source::instance());
+    return;
+  }
+}
+
+void Escape::read(Parser& parser, [[maybe_unused]] const char c) {
+  parser.transition(parser.fallback());
+  return;
 }
 
 void StartComment::read(Parser& parser, const char c) {
