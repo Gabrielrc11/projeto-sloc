@@ -1,3 +1,10 @@
+/*!
+ * @file manage_files.cpp
+ * @brief Implementation of the functions that collect source files.
+ *
+ * @see manage_files.hpp
+ */
+
 #include "manage_files.hpp"
 #include "options.hpp"
 

@@ -14,6 +14,11 @@
 
 namespace fs = std::filesystem;
 
+/*!
+ * @brief Prints the program's manual page.
+ *
+ * @param msg Optional error message, printed to the standard error before the manual.
+ */
 void usage(std::string_view msg = "") {
   if (!msg.empty()) {
     std::cerr << msg << "\n\n";

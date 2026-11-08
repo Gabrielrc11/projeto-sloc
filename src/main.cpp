@@ -1,10 +1,10 @@
 /*!
  * @file main.cpp
- * @description
- * This program implements a single line of code count for C/C++ programs.
- * @author	Add your name here
- * @date	September, 9th 2026.
- * @remark On 2022-09-9 changed ...
+ * @brief Entry point of sloc, a program that counts lines of code, comments, 
+ * doc comments and blank lines of C/C++ source files.
+ * @author Gabriel Carvalho
+ * @author Loren...
+ * @date	November 2026.
  */
 
 #include <algorithm>
@@ -20,6 +20,14 @@
 #include "parser.h"
 #include "manage_files.hpp"
 
+/*!
+ * @brief Parses every file in the input list and collects its line counts.
+ *
+ * Terminates the program if any file cannot be opened.
+ *
+ * @param run_options Running options holding the input list.
+ * @return The FileInfo of each file, in the same order as the input list.
+ */
 std::vector<FileInfo> get_info(const RunningOpt& run_options) {
   std::vector<FileInfo> files_info;
 
@@ -38,6 +46,15 @@ std::vector<FileInfo> get_info(const RunningOpt& run_options) {
   return files_info;
 }
 
+/*!
+ * @brief Compares two files in ascending order by the given field.
+ *
+ * @param a First file.
+ * @param b Second file.
+ * @param field Sort field: (f)ilename, (t)ype, (c)omments, (d)oc comments,
+ *              (b)lank lines, (s)loc or (a)ll lines.
+ * @return true if `a` comes before `b`.
+ */
 bool order_type(const FileInfo& a, const FileInfo& b, char field) {
   if (field == 'f') {
     return a.filename < b.filename;
@@ -56,10 +73,18 @@ bool order_type(const FileInfo& a, const FileInfo& b, char field) {
   }
 }
 
+/// Function object that compares two FileInfo, used by std::sort.
 struct FileInfoComparator {
-  char field;
-  bool descending;
+  char field;       //!< Sort field.
+  bool descending;  //!< Whether the order is descending.
 
+  /*!
+   * @brief Compares two files according to the field and the order.
+   *
+   * @param a First file.
+   * @param b Second file.
+   * @return true if `a` comes before `b`.
+   */
   bool operator()(const FileInfo& a, const FileInfo& b) const {
     if (descending) {
       return order_type(b, a, field);
@@ -68,6 +93,12 @@ struct FileInfoComparator {
   }
 };
 
+/*!
+ * @brief Sorts the files according to the sort options; keeps the original order if none was given.
+ *
+ * @param files_info Files to be sorted.
+ * @param run_options Running options holding the sort field and order.
+ */
 void sort(std::vector<FileInfo>& files_info, const RunningOpt& run_options) {
   if (run_options.sort_field.empty()) {
     return;
@@ -77,6 +108,13 @@ void sort(std::vector<FileInfo>& files_info, const RunningOpt& run_options) {
   std::sort(files_info.begin(), files_info.end(), comparator);
 }
 
+/*!
+ * @brief Prints the table with the line counts of each file.
+ *
+ * The SUM line is printed only if more than one file was processed.
+ *
+ * @param files_info Files to be printed.
+ */
 void exit(const std::vector<FileInfo>& files_info) {
   size_t max_len = std::string("Filename").size(); // Minimum max_len is characters of string "Filename"
   for (const auto& info : files_info) {
@@ -133,6 +171,13 @@ void exit(const std::vector<FileInfo>& files_info) {
   }
 }
 
+/*!
+ * @brief Program entry point.
+ *
+ * @param argc Number of command line arguments.
+ * @param argv Command line arguments.
+ * @return EXIT_SUCCESS on success.
+ */
 int main(int argc, char* argv[]) {
   RunningOpt run_options;
 
