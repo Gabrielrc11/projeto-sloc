@@ -4,7 +4,7 @@
 
 _Preencha os dados abaixo para identificar a autoria do trabalho._
 
-- Nome: Gabriel Henrique Rocha de Carvalh / Loren ... (Ambos trocaram de dupla)
+- Nome: Gabriel Henrique Rocha de Carvalho / Loren ... (Ambos trocaram de dupla)
 - Email: gabrielhenriquerc11@gmail.com /
 - Turma: T01
 
@@ -45,10 +45,10 @@ _Preencha os itens que você implementou, indicando qual a nota esperada para ca
 | Show correct number of total lines                  |      5       |                |
 | Show the type of source file                        |      5       |        5       |
 | Show percentages as requested                       |      10      |                |
-| Show consolidation at the bottom of a table         |      5       |        4       |
-| Table is formatted as requested                     |      8       |        4       |
+| Show consolidation at the bottom of a table         |      5       |        5       |
+| Table is formatted as requested                     |      8       |        8       |
 | The project contains at least one struct or classes |      5       |                |
-| Overall evaluation of the program                   |      5       |        4       |
+| Overall evaluation of the program                   |      5       |        5       |
 
 ## Compiling and Runnig
 
