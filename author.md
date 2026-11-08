@@ -71,15 +71,4 @@ Execute o programa a partir da raiz do projeto:
 
 ## Utilização de Inteligência Artificial
 
-_Indique aqui se você usou algum tipo de IA, modelo usado e finalidade._
-
-Exemplos de finalidades:
-
-- Tutoria, explicando conceitos,
-- Gerar documentação para o código no formato doxygen,
-- Sugestões de estratégias,
-- Explicação do enunciado do projeto,
-- Explicação sobre erros de compilação,
-- _Fazer o projeto por você_ (😱),
-- Explicações sobre o conteúdo do projeto,
-- Outra forma não citada acima.
+Gabriel: Utilizei para gerar alguns comentarios Doxygen
