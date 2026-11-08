@@ -78,13 +78,12 @@ void sort(std::vector<FileInfo>& files_info, const RunningOpt& run_options) {
 }
 
 void exit(const std::vector<FileInfo>& files_info) {
-  std::string sep(130, '-'); // Number of separators ("-")
-
   size_t max_len = std::string("Filename").size(); // Minimum max_len is characters of string "Filename"
   for (const auto& info : files_info) {
     max_len = std::max(max_len, info.filename.size());
   }
   max_len += 10; // Gap into headers
+  std::string sep(max_len+100, '-'); // Number of separators ("-")
 
   std::cout << "Files processed: " << files_info.size() << "\n"
             << sep << "\n"
