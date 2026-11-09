@@ -78,6 +78,7 @@ void String::read(Parser& parser, const char c) {
     return;
   }
 }
+
 void Char::read(Parser& parser, const char c) {
   if (c == '\\') {
     parser.set_fallback(this->instance());
@@ -154,6 +155,7 @@ void BlockComment::read(Parser& parser, const char c) {
     return;
   }
 }
+
 void BlockDoc::read(Parser& parser, const char c) {
   if (c == '\n') {
     parser.info().n_lines++;
