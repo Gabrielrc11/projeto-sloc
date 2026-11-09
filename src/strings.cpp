@@ -49,7 +49,7 @@ void EndRawString::read(Parser& parser, const char c) {
 
 void String::read(Parser& parser, const char c) {
   if (c == '\\') {
-    parser.set_fallback(this->instance());
+    parser.set_previous(this->instance());
     parser.transition(Escape::instance());
     return;
   }
@@ -62,7 +62,7 @@ void String::read(Parser& parser, const char c) {
 
 void Char::read(Parser& parser, const char c) {
   if (c == '\\') {
-    parser.set_fallback(this->instance());
+    parser.set_previous(this->instance());
     parser.transition(Escape::instance());
     return;
   }
@@ -79,6 +79,6 @@ void Escape::read(Parser& parser, const char c) {
     parser.info().n_lines++;
   }
 
-  parser.transition(parser.fallback());
+  parser.transition(parser.previous());
   return;
 }

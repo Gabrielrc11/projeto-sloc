@@ -21,14 +21,14 @@ void Parser::transition(State& state) {
 
 void Parser::soft_transition(State& state) { m_state = &state; }
 
-void Parser::set_fallback(State& state) { m_fallback = &state; }
+void Parser::set_previous(State& state) { m_previous = &state; }
 
-State& Parser::fallback() { return *m_fallback; }
+State& Parser::previous() { return *m_previous; }
 
 FileInfo& Parser::info() { return m_info; }
 
 Parser::Parser(std::istream& input)
-    : m_input{ input }, m_info{}, m_state{ &Empty::instance() }, m_fallback{ &Empty::instance() } {}
+    : m_input{ input }, m_info{}, m_state{ &Empty::instance() }, m_previous{ &Empty::instance() } {}
 
 FileInfo Parser::parse() {
   char last{};

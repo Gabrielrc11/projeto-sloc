@@ -61,7 +61,7 @@ void BlockComment::read(Parser& parser, const char c) {
   }
 
   if (c == '*') {
-    parser.set_fallback(this->instance());
+    parser.set_previous(this->instance());
     parser.transition(EndBlock::instance());
     return;
   }
@@ -75,7 +75,7 @@ void BlockDoc::read(Parser& parser, const char c) {
   }
 
   if (c == '*') {
-    parser.set_fallback(this->instance());
+    parser.set_previous(this->instance());
     parser.transition(EndBlock::instance());
     return;
   }
@@ -89,11 +89,11 @@ void EndBlock::read(Parser& parser, const char c) {
 
   if (c == '\n') {
     parser.info().n_lines++;
-    parser.transition(parser.fallback());
+    parser.transition(parser.previous());
     return;
   }
 
-  parser.soft_transition(parser.fallback());
+  parser.soft_transition(parser.previous());
 }
 
 void SingleComment::enter(Parser& parser) { parser.info().n_comments++; }

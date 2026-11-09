@@ -39,18 +39,18 @@ public:
   void soft_transition(State& state);
 
   /*!
-   * @brief Set parser's fallback state.
+   * @brief Set parser's previous state.
    *
-   * @param state Pointer to new fallback state.
+   * @param state Pointer to previous state.
    */
-  void set_fallback(State& state);
+  void set_previous(State& state);
 
   /*!
-   * @brief Returns reference to current fallback state.
+   * @brief Returns reference to current previous state.
    *
-   * @param Reference to fallback state.
+   * @param Reference to previous state.
    */
-  State& fallback();
+  State& previous();
 
   /*!
    * @brief Returns reference to underlying FileInfo.
@@ -63,7 +63,7 @@ private:
   std::istream& m_input;  //< Input stream reference.
   FileInfo m_info;        //< Collected File Info.
   State* m_state;         //< Pointer to current state.
-  State* m_fallback;      //< Pointer to fallback state.
+  State* m_previous;      //< Pointer to previous state.
 
   explicit Parser(std::istream& input);
 
