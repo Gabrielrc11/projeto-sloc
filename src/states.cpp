@@ -169,6 +169,7 @@ void EndBlock::read(Parser& parser, const char c) {
   }
 
   if (c == '\n') {
+    parser.info().n_lines++;
     parser.transition(parser.fallback());
     return;
   }

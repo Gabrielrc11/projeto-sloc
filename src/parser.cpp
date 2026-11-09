@@ -27,10 +27,8 @@ State& Parser::fallback() { return *m_fallback; }
 
 FileInfo& Parser::info() { return m_info; }
 
-Parser::Parser(std::istream& input) : m_input{ input }, m_info{}, m_state{}, m_fallback{} {
-  transition(Empty::instance());
-  set_fallback(Empty::instance());
-}
+Parser::Parser(std::istream& input)
+    : m_input{ input }, m_info{}, m_state{ &Empty::instance() }, m_fallback{ &Empty::instance() } {}
 
 FileInfo Parser::parse() {
   char last{};
