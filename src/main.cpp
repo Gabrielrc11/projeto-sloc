@@ -141,13 +141,20 @@ void exit(const std::vector<FileInfo>& files_info) {
   int loc_sum = 0;
   int lines_sum = 0;
 
+  // Builds "123 (12.34%)" as a single cell
+  auto cell {[](const auto count, const double denominator) {
+    std::ostringstream oss;
+    oss << count << " (" << std::fixed << std::setprecision(1) << ((count/denominator) * 100) << "%)";
+    return oss.str();
+  }};
+
   for (const auto& info : files_info) {
     std::cout << std::setw(max_len) << info.filename
-              << std::setw(20) << language(info.filename)
-              << std::setw(15) << info.n_comments
-              << std::setw(15) << info.n_docblocks
-              << std::setw(15) << info.n_blank
-              << std::setw(15) << info.n_loc
+              << std::setw(20) << language(info.filename) << std::fixed << std::setprecision(2)
+              << std::setw(15) << cell(info.n_comments, (double)info.n_lines)
+              << std::setw(15) << cell(info.n_docblocks, (double)info.n_lines)
+              << std::setw(15) << cell(info.n_blank, (double)info.n_lines)
+              << std::setw(15) << cell(info.n_loc, (double)info.n_lines)
               << info.n_lines << "\n";
 
     comments_sum += info.n_comments;
