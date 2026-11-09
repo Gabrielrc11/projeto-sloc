@@ -15,6 +15,12 @@ void Empty::read(Parser& parser, const char c) {
     return;
   }
 
+  if (c == '\"') {
+    parser.info().n_loc++;
+    parser.transition(String::instance());
+    return;
+  }
+
   if (c == '\n') {
     parser.info().n_blank++;
     parser.transition(Empty::instance());
