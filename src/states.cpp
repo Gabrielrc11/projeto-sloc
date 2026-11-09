@@ -92,7 +92,12 @@ void Char::read(Parser& parser, const char c) {
   }
 }
 
-void Escape::read(Parser& parser, [[maybe_unused]] const char c) {
+void Escape::read(Parser& parser, const char c) {
+  if (c == '\n') {
+    parser.info().n_loc++;
+    parser.info().n_lines++;
+  }
+
   parser.transition(parser.fallback());
   return;
 }
