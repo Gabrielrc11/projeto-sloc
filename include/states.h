@@ -64,6 +64,26 @@ class String : public State, public Singleton<String> {
 
   void read(Parser& parser, const char c) override;
 };
+class PrefixRawString : public State, public Singleton<PrefixRawString> {
+  friend class Singleton<PrefixRawString>;
+
+  void read(Parser& parser, const char c) override;
+};
+class StartRawString : public State, public Singleton<StartRawString> {
+  friend class Singleton<StartRawString>;
+
+  void read(Parser& parser, const char c) override;
+};
+class RawString : public State, public Singleton<RawString> {
+  friend class Singleton<RawString>;
+
+  void read(Parser& parser, const char c) override;
+};
+class EndRawString : public State, public Singleton<EndRawString> {
+  friend class Singleton<EndRawString>;
+
+  void read(Parser& parser, const char c) override;
+};
 class Char : public State, public Singleton<Char> {
   friend class Singleton<Char>;
 

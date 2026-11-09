@@ -52,6 +52,11 @@ void Source::read(Parser& parser, const char c) {
     return;
   }
 
+  if (c == 'R') {
+    parser.transition(PrefixRawString::instance());
+    return;
+  }
+
   if (c == '\"') {
     parser.transition(String::instance());
     return;
