@@ -2,10 +2,8 @@
 
 ## Identificação Pessoal
 
-_Preencha os dados abaixo para identificar a autoria do trabalho._
-
-- Nome: Gabriel Henrique Rocha de Carvalho / Loren ... (Ambos trocaram de dupla)
-- Email: gabrielhenriquerc11@gmail.com /
+- Nome: Gabriel Henrique Rocha de Carvalho / Loren Henrique Costa Montilla (Ambos trocaram de dupla)
+- Email: gabrielhenriquerc11@gmail.com / c.montillad@outlook.com
 - Turma: T01
 
 ## Introdução
@@ -13,8 +11,6 @@ _Preencha os dados abaixo para identificar a autoria do trabalho._
 O projeto consiste em um leitor de arquivos e diretorios que devolve estátisticas como: Linguagem, Numero de linhas de comentarios, código...
 
 ## Dificuldades encontradas
-
-_Descreva aqui eventuais dificuldades que você enfrentou ao desenolver o projeto._
 
 Aqui alguns exemplos (não exaustivos) de possíveis dificuldades:
 
@@ -38,16 +34,16 @@ _Preencha os itens que você implementou, indicando qual a nota esperada para ca
 | Read a list of files recursively from a directory   |      8       |        8       |
 | Show help as requested `-h`                         |      4       |        4       |
 | Treat error situations                              |      10      |        10      |
-| Show correct number of blank lines                  |      5       |                |
-| Show correct number of comment lines                |      10      |                |
-| Show correct number of doc comment lines            |      10      |                |
-| Show correct number of code lines                   |      10      |                |
-| Show correct number of total lines                  |      5       |                |
+| Show correct number of blank lines                  |      5       |        5       |
+| Show correct number of comment lines                |      10      |        10      |
+| Show correct number of doc comment lines            |      10      |        10      |
+| Show correct number of code lines                   |      10      |        10      |
+| Show correct number of total lines                  |      5       |        5       |
 | Show the type of source file                        |      5       |        5       |
-| Show percentages as requested                       |      10      |                |
+| Show percentages as requested                       |      10      |        5       |
 | Show consolidation at the bottom of a table         |      5       |        5       |
 | Table is formatted as requested                     |      8       |        8       |
-| The project contains at least one struct or classes |      5       |                |
+| The project contains at least one struct or classes |      5       |        5       |
 | Overall evaluation of the program                   |      5       |        5       |
 
 ## Compiling and Runnig
