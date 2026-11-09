@@ -21,7 +21,7 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
 add_library(options src/options.cpp include/options.hpp src/manage_files.cpp)
 
 # States for parser class
-add_library(states src/states.cpp include/states.h)
+add_library(states src/states.cpp src/strings.cpp src/comments.cpp include/states.h)
 
 # Parser class
 add_library(parser src/parser.cpp include/parser.h)

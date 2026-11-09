@@ -59,6 +59,42 @@ class Source : public State, public Singleton<Source> {
   void enter(Parser& parser) override;
   void read(Parser& parser, const char c) override;
 };
+class String : public State, public Singleton<String> {
+  friend class Singleton<String>;
+
+  void read(Parser& parser, const char c) override;
+};
+class PrefixRawString : public State, public Singleton<PrefixRawString> {
+  friend class Singleton<PrefixRawString>;
+
+  void read(Parser& parser, const char c) override;
+};
+class StartRawString : public State, public Singleton<StartRawString> {
+  friend class Singleton<StartRawString>;
+
+  void read(Parser& parser, const char c) override;
+};
+class RawString : public State, public Singleton<RawString> {
+  friend class Singleton<RawString>;
+
+  void read(Parser& parser, const char c) override;
+};
+class EndRawString : public State, public Singleton<EndRawString> {
+  friend class Singleton<EndRawString>;
+
+  void read(Parser& parser, const char c) override;
+};
+class Char : public State, public Singleton<Char> {
+  friend class Singleton<Char>;
+
+  void read(Parser& parser, const char c) override;
+};
+class Escape : public State, public Singleton<Escape> {
+  friend class Singleton<Escape>;
+
+  void read(Parser& parser, const char c) override;
+};
+
 class SingleComment : public State, public Singleton<SingleComment> {
   friend class Singleton<SingleComment>;
 
@@ -87,13 +123,8 @@ class BlockDoc : public State, public Singleton<BlockDoc> {
   void enter(Parser& parser) override;
   void read(Parser& parser, const char c) override;
 };
-class EndBlockComment : public State, public Singleton<EndBlockComment> {
-  friend class Singleton<EndBlockComment>;
-
-  void read(Parser& parser, const char c) override;
-};
-class EndBlockDoc : public State, public Singleton<EndBlockDoc> {
-  friend class Singleton<EndBlockDoc>;
+class EndBlock : public State, public Singleton<EndBlock> {
+  friend class Singleton<EndBlock>;
 
   void read(Parser& parser, const char c) override;
 };
